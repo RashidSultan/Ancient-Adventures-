@@ -1,0 +1,1117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ancient Adventures: Mesopotamia & Ancient Egypt</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Fredoka for friendly 1st-grade readability -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            fredoka: ['Fredoka', 'sans-serif'],
+          },
+          colors: {
+            sand: {
+              light: '#FFF8E7',
+              DEFAULT: '#FDE6B8',
+              dark: '#E9B85B',
+            },
+            river: {
+              light: '#DFF6FF',
+              DEFAULT: '#38BDF8',
+              dark: '#0284C7',
+            },
+            palm: {
+              light: '#E2F8E9',
+              DEFAULT: '#34D399',
+              dark: '#059669',
+            },
+            clay: {
+              light: '#D9A77C',
+              DEFAULT: '#B57B4C',
+              dark: '#8C562E',
+            },
+            sun: {
+              DEFAULT: '#FB923C',
+              dark: '#EA580C',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    body {
+      font-family: 'Fredoka', sans-serif;
+      background: linear-gradient(135deg, #FFF8E7 0%, #FFEED1 50%, #DFF6FF 100%);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* Smooth bouncy buttons */
+    .btn-bounce {
+      transition: transform 0.15s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.15s ease;
+    }
+    .btn-bounce:hover {
+      transform: translateY(-4px) scale(1.02);
+    }
+    .btn-bounce:active {
+      transform: translateY(2px) scale(0.97);
+    }
+
+    /* Floating decorative icons */
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-8px) rotate(3deg); }
+    }
+    .float-slow {
+      animation: floatSlow 4s ease-in-out infinite;
+    }
+
+    /* Fade-in section transitions */
+    .tab-section {
+      display: none;
+      animation: popIn 0.35s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    .tab-section.active {
+      display: block;
+    }
+    @keyframes popIn {
+      from { opacity: 0; transform: translateY(14px) scale(0.98); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    /* Flashcard Flip Effect */
+    .flashcard {
+      perspective: 1000px;
+      cursor: pointer;
+    }
+    .flashcard-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transition: transform 0.55s cubic-bezier(0.4, 0.2, 0.2, 1);
+      transform-style: preserve-3d;
+    }
+    .flashcard.flipped .flashcard-inner {
+      transform: rotateY(180deg);
+    }
+    .flashcard-front, .flashcard-back {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      border-radius: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 1.25rem;
+      text-align: center;
+    }
+    .flashcard-back {
+      transform: rotateY(180deg);
+    }
+
+    /* Clay tablet stamping effect */
+    .clay-tablet {
+      background: radial-gradient(circle at 30% 30%, #C88C5D, #9E6538 70%, #7F4D27 100%);
+      box-shadow: inset 0 6px 14px rgba(0, 0, 0, 0.35), 0 8px 20px rgba(127, 77, 39, 0.35);
+      user-select: none;
+      touch-action: manipulation;
+    }
+    .wedge-mark {
+      position: absolute;
+      width: 22px;
+      height: 12px;
+      background: #4E2C12;
+      clip-path: polygon(0% 50%, 100% 0%, 82% 50%, 100% 100%);
+      box-shadow: inset 1px 1px 3px rgba(0,0,0,0.6), 1px 1px 1px rgba(255,255,255,0.18);
+      transform-origin: center;
+      pointer-events: none;
+      animation: stampPop 0.18s ease-out;
+    }
+    @keyframes stampPop {
+      0% { transform: scale(1.6) var(--rot); opacity: 0.5; }
+      100% { transform: scale(1) var(--rot); opacity: 1; }
+    }
+
+    /* Confetti particles */
+    .confetti-piece {
+      position: fixed;
+      top: -20px;
+      z-index: 9999;
+      font-size: 1.5rem;
+      pointer-events: none;
+      animation: confettiFall linear forwards;
+    }
+    @keyframes confettiFall {
+      0% { transform: translateY(0) rotate(0deg) scale(1); opacity: 1; }
+      85% { opacity: 1; }
+      100% { transform: translateY(105vh) rotate(720deg) scale(0.7); opacity: 0; }
+    }
+
+    /* Papyrus paper texture */
+    .papyrus-bg {
+      background: linear-gradient(135deg, #FBF0D1 0%, #F4DFA8 50%, #EAD08F 100%);
+      border: 4px dashed #C79A4A;
+    }
+  </style>
+</head>
+<body class="text-slate-800 pb-16">
+
+  <!-- Top Header & Navigation Bar -->
+  <header class="sticky top-0 z-40 bg-white/85 backdrop-blur-md shadow-md border-b-4 border-sand-dark/40">
+    <div class="max-w-5xl mx-auto px-3 sm:px-6 py-3 flex flex-col sm:flex-row items-center justify-between gap-3">
+      <!-- Brand Title -->
+      <button onclick="showTab('home')" class="flex items-center gap-2 text-left group focus:outline-none">
+        <span class="text-3xl sm:text-4xl group-hover:scale-110 transition-transform">🧭</span>
+        <div>
+          <h1 class="text-xl sm:text-2xl font-bold text-amber-700 leading-tight">Ancient Adventures</h1>
+          <p class="text-xs sm:text-sm font-medium text-sky-600">1st Grade Social Studies Fun!</p>
+        </div>
+      </button>
+
+      <!-- Navigation Pills -->
+      <nav class="flex flex-wrap items-center justify-center gap-1.5 sm:gap-2" aria-label="Main Navigation">
+        <button data-nav="home" onclick="showTab('home')" class="nav-btn btn-bounce px-3 py-1.5 rounded-full text-sm sm:text-base font-bold bg-amber-400 text-amber-950 shadow">
+          🏠 Home
+        </button>
+        <button data-nav="mesopotamia" onclick="showTab('mesopotamia')" class="nav-btn btn-bounce px-3 py-1.5 rounded-full text-sm sm:text-base font-bold bg-orange-100 text-orange-800 hover:bg-orange-200">
+          🏛️ Mesopotamia
+        </button>
+        <button data-nav="egypt" onclick="showTab('egypt')" class="nav-btn btn-bounce px-3 py-1.5 rounded-full text-sm sm:text-base font-bold bg-sky-100 text-sky-800 hover:bg-sky-200">
+          🐪 Egypt
+        </button>
+        <button data-nav="compare" onclick="showTab('compare')" class="nav-btn btn-bounce px-3 py-1.5 rounded-full text-sm sm:text-base font-bold bg-emerald-100 text-emerald-800 hover:bg-emerald-200">
+          ⚖️ Compare
+        </button>
+        <button data-nav="quiz" onclick="showTab('quiz')" class="nav-btn btn-bounce px-3 py-1.5 rounded-full text-sm sm:text-base font-bold bg-purple-100 text-purple-800 hover:bg-purple-200">
+          🏆 Quiz!
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main Content Container -->
+  <main class="max-w-5xl mx-auto px-4 sm:px-6 pt-6 sm:pt-8">
+
+    <!-- ========================================== -->
+    <!-- 1. HOME / PICK AN ADVENTURE                -->
+    <!-- ========================================== -->
+    <section id="tab-home" class="tab-section active">
+      <!-- Welcome Hero Banner -->
+      <div class="bg-gradient-to-r from-amber-300 via-yellow-200 to-sky-200 rounded-3xl p-6 sm:p-10 shadow-xl border-4 border-white text-center relative overflow-hidden mb-8">
+        <span class="hidden sm:block absolute top-4 left-6 text-5xl float-slow">☀️</span>
+        <span class="hidden sm:block absolute bottom-4 right-6 text-5xl float-slow" style="animation-delay: 1s;">🌴</span>
+        <div class="inline-block bg-white/90 text-amber-800 px-4 py-1 rounded-full text-sm sm:text-base font-bold mb-3 shadow-sm">
+          ✨ Ready for your Social Studies test? ✨
+        </div>
+        <h2 class="text-3xl sm:text-5xl font-bold text-slate-800 mb-3">
+          Pick Your Adventure!
+        </h2>
+        <p class="text-lg sm:text-xl text-slate-700 font-medium max-w-xl mx-auto">
+          Tap a big button below to explore ancient rivers, secret writing, giant buildings, and win the History Hero trophy!
+        </p>
+      </div>
+
+      <!-- 4 Big Friendly Adventure Buttons -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-5 sm:gap-6">
+        <!-- Mesopotamia Card -->
+        <button onclick="showTab('mesopotamia')" class="btn-bounce bg-gradient-to-br from-orange-400 to-amber-500 text-white rounded-3xl p-6 sm:p-8 shadow-xl border-b-8 border-orange-700/40 text-left flex items-center gap-4">
+          <div class="bg-white/25 w-20 h-20 rounded-2xl flex items-center justify-center text-5xl shrink-0">
+            🏛️
+          </div>
+          <div>
+            <h3 class="text-2xl sm:text-3xl font-bold">Mesopotamia</h3>
+            <p class="text-base sm:text-lg text-orange-50 font-medium mt-1">
+              Land Between Two Rivers! Stamp on a clay tablet.
+            </p>
+          </div>
+        </button>
+
+        <!-- Ancient Egypt Card -->
+        <button onclick="showTab('egypt')" class="btn-bounce bg-gradient-to-br from-sky-400 to-blue-500 text-white rounded-3xl p-6 sm:p-8 shadow-xl border-b-8 border-blue-700/40 text-left flex items-center gap-4">
+          <div class="bg-white/25 w-20 h-20 rounded-2xl flex items-center justify-center text-5xl shrink-0">
+            🐪
+          </div>
+          <div>
+            <h3 class="text-2xl sm:text-3xl font-bold">Ancient Egypt</h3>
+            <p class="text-base sm:text-lg text-sky-50 font-medium mt-1">
+              Pyramids & the Nile River! Write with pictures.
+            </p>
+          </div>
+        </button>
+
+        <!-- Compare Both Card -->
+        <button onclick="showTab('compare')" class="btn-bounce bg-gradient-to-br from-emerald-400 to-teal-500 text-white rounded-3xl p-6 sm:p-8 shadow-xl border-b-8 border-teal-700/40 text-left flex items-center gap-4">
+          <div class="bg-white/25 w-20 h-20 rounded-2xl flex items-center justify-center text-5xl shrink-0">
+            ⚖️
+          </div>
+          <div>
+            <h3 class="text-2xl sm:text-3xl font-bold">Compare Both</h3>
+            <p class="text-base sm:text-lg text-emerald-50 font-medium mt-1">
+              See them side-by-side in one super easy chart!
+            </p>
+          </div>
+        </button>
+
+        <!-- Fun Quiz Game Card -->
+        <button onclick="showTab('quiz')" class="btn-bounce bg-gradient-to-br from-purple-400 to-pink-500 text-white rounded-3xl p-6 sm:p-8 shadow-xl border-b-8 border-purple-700/40 text-left flex items-center gap-4">
+          <div class="bg-white/25 w-20 h-20 rounded-2xl flex items-center justify-center text-5xl shrink-0">
+            🏆
+          </div>
+          <div>
+            <h3 class="text-2xl sm:text-3xl font-bold">Fun Quiz Game!</h3>
+            <p class="text-base sm:text-lg text-purple-50 font-medium mt-1">
+              6 fun questions! Earn stars and a trophy.
+            </p>
+          </div>
+        </button>
+      </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- 2. MESOPOTAMIA EXPLORER                    -->
+    <!-- ========================================== -->
+    <section id="tab-mesopotamia" class="tab-section space-y-6">
+      <!-- Banner -->
+      <div class="bg-gradient-to-r from-orange-400 to-amber-400 text-white rounded-3xl p-6 shadow-lg flex flex-col sm:flex-row items-center justify-between gap-4 border-4 border-white">
+        <div>
+          <span class="bg-white/25 px-3 py-1 rounded-full text-sm font-bold">Explorer Zone 1</span>
+          <h2 class="text-3xl sm:text-4xl font-bold mt-2">🏛️ Mesopotamia</h2>
+          <p class="text-lg sm:text-xl font-medium text-orange-50">“The Land Between Two Rivers”</p>
+        </div>
+        <button onclick="showTab('egypt')" class="btn-bounce bg-white text-orange-700 px-5 py-3 rounded-2xl font-bold text-base shadow">
+          Next: Egypt ➡️
+        </button>
+      </div>
+
+      <!-- Where & River Map Diagram -->
+      <div class="bg-white rounded-3xl p-6 shadow-lg border-4 border-orange-200">
+        <h3 class="text-2xl font-bold text-orange-700 mb-2">1. Where is it & Which Rivers? 🗺️</h3>
+        <p class="text-lg text-slate-700 mb-4">
+          It is in the <strong>Middle East</strong> (today we call it <strong>Iraq</strong>). Two big rivers flow right around it: the <strong class="text-sky-600">Tigris</strong> and the <strong class="text-sky-600">Euphrates</strong>!
+        </p>
+
+        <!-- Simple Visual SVG Map -->
+        <div class="bg-sand-light rounded-2xl p-4 border-2 border-amber-200 flex justify-center">
+          <svg viewBox="0 0 600 260" class="w-full max-w-2xl h-auto rounded-xl">
+            <!-- Warm Desert Land -->
+            <rect width="600" height="260" fill="#FCE8C5" rx="16" />
+            <!-- Mountains top -->
+            <polygon points="80,75 130,20 180,75" fill="#C9A27C" />
+            <polygon points="150,75 210,15 270,75" fill="#B58B65" />
+            <polygon points="240,75 290,25 340,75" fill="#C9A27C" />
+            <text x="195" y="18" font-size="13" font-weight="bold" fill="#7C5330" text-anchor="middle">Mountains</text>
+
+            <!-- Green Fertile Strip between rivers -->
+            <path d="M 180 70 Q 250 130 390 190 Q 330 205 240 165 Q 150 120 180 70 Z" fill="#A7F3D0" opacity="0.85" />
+
+            <!-- Gulf bottom right -->
+            <ellipse cx="475" cy="225" rx="95" ry="50" fill="#38BDF8" />
+            <text x="480" y="232" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">Sea / Gulf</text>
+
+            <!-- Tigris River (Upper) -->
+            <path d="M 240 55 Q 320 95 360 135 T 445 195" fill="none" stroke="#0284C7" stroke-width="11" stroke-linecap="round" />
+            <text x="355" y="95" font-size="18" font-weight="bold" fill="#0369A1">Tigris River 💧</text>
+
+            <!-- Euphrates River (Lower) -->
+            <path d="M 155 60 Q 170 130 260 168 T 415 205" fill="none" stroke="#0EA5E9" stroke-width="11" stroke-linecap="round" />
+            <text x="95" y="190" font-size="18" font-weight="bold" fill="#0284C7">Euphrates River 💧</text>
+
+            <!-- Mesopotamia Label -->
+            <rect x="215" y="122" width="155" height="34" rx="12" fill="#EA580C" />
+            <text x="292" y="145" font-size="16" font-weight="bold" fill="#FFFFFF" text-anchor="middle">Mesopotamia</text>
+
+            <!-- Modern-day Iraq pill -->
+            <rect x="35" y="25" width="120" height="28" rx="10" fill="#FEF3C7" stroke="#F59E0B" stroke-width="2" />
+            <text x="95" y="44" font-size="13" font-weight="bold" fill="#92400E" text-anchor="middle">Modern-day Iraq</text>
+
+            <!-- Cute Palm trees -->
+            <text x="260" y="110" font-size="22">🌴</text>
+            <text x="375" y="175" font-size="22">🌾</text>
+          </svg>
+        </div>
+      </div>
+
+      <!-- Writing System: Cuneiform Interactive Clay Tablet -->
+      <div class="bg-white rounded-3xl p-6 shadow-lg border-4 border-amber-300">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
+          <h3 class="text-2xl font-bold text-amber-800">2. Writing System: Cuneiform ✍️</h3>
+          <span class="bg-amber-100 text-amber-800 px-3 py-1 rounded-full text-sm font-bold self-start">Try stamping!</span>
+        </div>
+        <p class="text-lg text-slate-700 mb-4">
+          They pressed <strong>wedge-shaped marks</strong> (like little triangles) into <strong>wet clay tablets</strong>! Click or tap the clay pad below to make your own marks:
+        </p>
+
+        <div class="flex flex-col items-center gap-4">
+          <!-- Interactive Clay Pad -->
+          <div id="clay-pad" class="clay-tablet relative w-full max-w-xl h-52 sm:h-60 rounded-3xl cursor-crosshair overflow-hidden flex items-center justify-center">
+            <p id="clay-hint" class="text-amber-100/80 font-bold text-lg sm:text-xl pointer-events-none select-none px-4 text-center">
+              👆 Tap anywhere here to stamp wedge marks!
+            </p>
+          </div>
+
+          <!-- Controls -->
+          <div class="flex flex-wrap items-center justify-center gap-3">
+            <div class="flex items-center gap-2 bg-amber-50 px-3 py-2 rounded-2xl border border-amber-200">
+              <span class="text-sm font-bold text-amber-900">Direction:</span>
+              <button onclick="setWedgeAngle(0)" class="wedge-dir-btn bg-amber-400 text-amber-950 px-3 py-1 rounded-xl font-bold text-sm" data-angle="0">Right ▷</button>
+              <button onclick="setWedgeAngle(90)" class="wedge-dir-btn bg-white text-amber-800 px-3 py-1 rounded-xl font-bold text-sm" data-angle="90">Down ▽</button>
+              <button onclick="setWedgeAngle(180)" class="wedge-dir-btn bg-white text-amber-800 px-3 py-1 rounded-xl font-bold text-sm" data-angle="180">Left ◁</button>
+              <button onclick="setWedgeAngle(45)" class="wedge-dir-btn bg-white text-amber-800 px-3 py-1 rounded-xl font-bold text-sm" data-angle="45">Tilt ◢</button>
+            </div>
+            <button onclick="clearClayPad()" class="btn-bounce bg-rose-500 text-white px-4 py-2 rounded-2xl font-bold text-sm shadow">
+              🧹 Smooth Clay
+            </button>
+          </div>
+          <p class="text-sm font-semibold text-amber-700">Marks stamped: <span id="stamp-count">0</span></p>
+        </div>
+      </div>
+
+      <!-- Famous Things Flashcards -->
+      <div class="bg-white rounded-3xl p-6 shadow-lg border-4 border-orange-200">
+        <h3 class="text-2xl font-bold text-orange-700 mb-1">3. Famous Things (Tap to Flip!) ✨</h3>
+        <p class="text-slate-600 mb-5 font-medium">Tap each card to reveal the secret fact!</p>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <!-- Ziggurat -->
+          <div class="flashcard h-56" onclick="this.classList.toggle('flipped')">
+            <div class="flashcard-inner">
+              <div class="flashcard-front bg-gradient-to-br from-orange-100 to-amber-200 border-4 border-orange-300 shadow">
+                <span class="text-6xl mb-3">🛕</span>
+                <h4 class="text-2xl font-bold text-orange-900">Ziggurat</h4>
+                <span class="mt-2 text-xs font-bold bg-white/80 text-orange-700 px-3 py-1 rounded-full">Tap to flip!</span>
+              </div>
+              <div class="flashcard-back bg-orange-500 text-white border-4 border-orange-600 shadow">
+                <h4 class="text-xl font-bold mb-2">Ziggurat</h4>
+                <p class="text-base font-medium leading-snug">A giant <strong>tall step temple</strong> made of mud bricks!</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Babylon -->
+          <div class="flashcard h-56" onclick="this.classList.toggle('flipped')">
+            <div class="flashcard-inner">
+              <div class="flashcard-front bg-gradient-to-br from-amber-100 to-yellow-200 border-4 border-amber-300 shadow">
+                <span class="text-6xl mb-3">🏙️</span>
+                <h4 class="text-2xl font-bold text-amber-900">Babylon</h4>
+                <span class="mt-2 text-xs font-bold bg-white/80 text-amber-700 px-3 py-1 rounded-full">Tap to flip!</span>
+              </div>
+              <div class="flashcard-back bg-amber-500 text-white border-4 border-amber-600 shadow">
+                <h4 class="text-xl font-bold mb-2">Babylon</h4>
+                <p class="text-base font-medium leading-snug">A super <strong>famous ancient city</strong> with pretty gardens!</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- King Hammurabi -->
+          <div class="flashcard h-56" onclick="this.classList.toggle('flipped')">
+            <div class="flashcard-inner">
+              <div class="flashcard-front bg-gradient-to-br from-rose-100 to-orange-200 border-4 border-rose-300 shadow">
+                <span class="text-6xl mb-3">👑</span>
+                <h4 class="text-2xl font-bold text-rose-900">King Hammurabi</h4>
+                <span class="mt-2 text-xs font-bold bg-white/80 text-rose-700 px-3 py-1 rounded-full">Tap to flip!</span>
+              </div>
+              <div class="flashcard-back bg-rose-500 text-white border-4 border-rose-600 shadow">
+                <h4 class="text-xl font-bold mb-2">King Hammurabi</h4>
+                <p class="text-base font-medium leading-snug">A famous ruler who <strong>wrote laws</strong> so everyone was fair!</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Inventions -->
+          <div class="flashcard h-56" onclick="this.classList.toggle('flipped')">
+            <div class="flashcard-inner">
+              <div class="flashcard-front bg-gradient-to-br from-emerald-100 to-teal-200 border-4 border-emerald-300 shadow">
+                <span class="text-6xl mb-3">🛞</span>
+                <h4 class="text-2xl font-bold text-emerald-900">Inventions</h4>
+                <span class="mt-2 text-xs font-bold bg-white/80 text-emerald-700 px-3 py-1 rounded-full">Tap to flip!</span>
+              </div>
+              <div class="flashcard-back bg-emerald-600 text-white border-4 border-emerald-700 shadow">
+                <h4 class="text-xl font-bold mb-2">Inventions</h4>
+                <p class="text-base font-medium leading-snug">They invented the <strong>wheel</strong> and <strong>farming</strong> tools!</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- 3. ANCIENT EGYPT EXPLORER                  -->
+    <!-- ========================================== -->
+    <section id="tab-egypt" class="tab-section space-y-6">
+      <!-- Banner -->
+      <div class="bg-gradient-to-r from-sky-500 to-blue-500 text-white rounded-3xl p-6 shadow-lg flex flex-col sm:flex-row items-center justify-between gap-4 border-4 border-white">
+        <div>
+          <span class="bg-white/25 px-3 py-1 rounded-full text-sm font-bold">Explorer Zone 2</span>
+          <h2 class="text-3xl sm:text-4xl font-bold mt-2">🐪 Ancient Egypt</h2>
+          <p class="text-lg sm:text-xl font-medium text-sky-50">“The Gift of the Nile River”</p>
+        </div>
+        <button onclick="showTab('compare')" class="btn-bounce bg-white text-sky-700 px-5 py-3 rounded-2xl font-bold text-base shadow">
+          Next: Compare Both ➡️
+        </button>
+      </div>
+
+      <!-- Where & River Map Diagram -->
+      <div class="bg-white rounded-3xl p-6 shadow-lg border-4 border-sky-200">
+        <h3 class="text-2xl font-bold text-sky-700 mb-2">1. Where is it & Which River? 🗺️</h3>
+        <p class="text-lg text-slate-700 mb-4">
+          Ancient Egypt is in <strong>Northeast Africa</strong>. One giant, famous river flows straight through the desert: the <strong class="text-blue-600">Nile River</strong>!
+        </p>
+
+        <!-- Simple Visual SVG Map of Egypt & Nile -->
+        <div class="bg-sky-50 rounded-2xl p-4 border-2 border-sky-200 flex justify-center">
+          <svg viewBox="0 0 600 260" class="w-full max-w-2xl h-auto rounded-xl">
+            <!-- Desert background -->
+            <rect width="600" height="260" fill="#FDE6B8" rx="16" />
+            <!-- Mediterranean Sea at top -->
+            <path d="M 0 0 L 600 0 L 600 45 Q 450 55 300 48 Q 150 40 0 55 Z" fill="#0284C7" />
+            <text x="300" y="30" font-size="16" font-weight="bold" fill="#FFFFFF" text-anchor="middle">Mediterranean Sea</text>
+
+            <!-- Green Nile Delta & Riverbanks -->
+            <polygon points="300,110 210,46 390,46" fill="#6EE7B7" opacity="0.85" />
+            <path d="M 300 110 Q 320 155 290 195 T 310 260" fill="none" stroke="#6EE7B7" stroke-width="34" />
+
+            <!-- The Nile River -->
+            <path d="M 300 110 Q 320 155 290 195 T 310 260" fill="none" stroke="#0EA5E9" stroke-width="14" stroke-linecap="round" />
+            <!-- Delta branches -->
+            <path d="M 300 110 L 255 48" fill="none" stroke="#0EA5E9" stroke-width="7" />
+            <path d="M 300 110 L 300 48" fill="none" stroke="#0EA5E9" stroke-width="7" />
+            <path d="M 300 110 L 345 48" fill="none" stroke="#0EA5E9" stroke-width="7" />
+
+            <!-- Labels -->
+            <rect x="335" y="135" width="145" height="34" rx="12" fill="#0369A1" />
+            <text x="407" y="158" font-size="17" font-weight="bold" fill="#FFFFFF" text-anchor="middle">Nile River 💧</text>
+
+            <rect x="45" y="110" width="170" height="36" rx="12" fill="#D97706" />
+            <text x="130" y="134" font-size="16" font-weight="bold" fill="#FFFFFF" text-anchor="middle">Northeast Africa</text>
+
+            <!-- Pyramids & Camel emojis -->
+            <text x="225" y="128" font-size="28">▲</text>
+            <text x="242" y="128" font-size="20">▲</text>
+            <text x="470" y="210" font-size="32">🐪</text>
+            <text x="120" y="210" font-size="28">🌵</text>
+            <text x="260" y="88" font-size="22">🌴</text>
+          </svg>
+        </div>
+      </div>
+
+      <!-- Writing System: Hieroglyphics Interactive Builder -->
+      <div class="bg-white rounded-3xl p-6 shadow-lg border-4 border-amber-300">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
+          <h3 class="text-2xl font-bold text-amber-800">2. Writing System: Hieroglyphics 𓂀</h3>
+          <span class="bg-sky-100 text-sky-800 px-3 py-1 rounded-full text-sm font-bold self-start">Picture Builder!</span>
+        </div>
+        <p class="text-lg text-slate-700 mb-4">
+          Egyptians used <strong>picture writing</strong> on <strong>papyrus paper</strong>! Tap the picture buttons below to build your own secret message:
+        </p>
+
+        <!-- Papyrus Message Display -->
+        <div class="papyrus-bg rounded-3xl p-5 min-h-[100px] flex flex-wrap items-center justify-center gap-2 sm:gap-3 mb-4 shadow-inner">
+          <div id="hiero-output" class="flex flex-wrap items-center justify-center gap-2 text-4xl sm:text-5xl">
+            <span class="text-base sm:text-lg font-bold text-amber-900/60">Tap symbols below to write on papyrus!</span>
+          </div>
+        </div>
+
+        <!-- Symbol Buttons -->
+        <div class="grid grid-cols-4 sm:grid-cols-8 gap-2 mb-4" id="hiero-buttons">
+          <button onclick="addHiero('☀️', 'Sun')" class="btn-bounce bg-amber-100 hover:bg-amber-200 rounded-2xl p-2 flex flex-col items-center border-2 border-amber-300">
+            <span class="text-3xl">☀️</span>
+            <span class="text-xs font-bold text-amber-900">Sun</span>
+          </button>
+          <button onclick="addHiero('🦅', 'Bird')" class="btn-bounce bg-sky-100 hover:bg-sky-200 rounded-2xl p-2 flex flex-col items-center border-2 border-sky-300">
+            <span class="text-3xl">🦅</span>
+            <span class="text-xs font-bold text-sky-900">Bird</span>
+          </button>
+          <button onclick="addHiero('👁️', 'Eye')" class="btn-bounce bg-purple-100 hover:bg-purple-200 rounded-2xl p-2 flex flex-col items-center border-2 border-purple-300">
+            <span class="text-3xl">👁️</span>
+            <span class="text-xs font-bold text-purple-900">Eye</span>
+          </button>
+          <button onclick="addHiero('🐱', 'Cat')" class="btn-bounce bg-orange-100 hover:bg-orange-200 rounded-2xl p-2 flex flex-col items-center border-2 border-orange-300">
+            <span class="text-3xl">🐱</span>
+            <span class="text-xs font-bold text-orange-900">Cat</span>
+          </button>
+          <button onclick="addHiero('🌊', 'Water')" class="btn-bounce bg-blue-100 hover:bg-blue-200 rounded-2xl p-2 flex flex-col items-center border-2 border-blue-300">
+            <span class="text-3xl">🌊</span>
+            <span class="text-xs font-bold text-blue-900">Water</span>
+          </button>
+          <button onclick="addHiero('🪲', 'Beetle')" class="btn-bounce bg-emerald-100 hover:bg-emerald-200 rounded-2xl p-2 flex flex-col items-center border-2 border-emerald-300">
+            <span class="text-3xl">🪲</span>
+            <span class="text-xs font-bold text-emerald-900">Scarab</span>
+          </button>
+          <button onclick="addHiero('👑', 'King')" class="btn-bounce bg-yellow-100 hover:bg-yellow-200 rounded-2xl p-2 flex flex-col items-center border-2 border-yellow-300">
+            <span class="text-3xl">👑</span>
+            <span class="text-xs font-bold text-yellow-900">King</span>
+          </button>
+          <button onclick="addHiero('🐍', 'Snake')" class="btn-bounce bg-lime-100 hover:bg-lime-200 rounded-2xl p-2 flex flex-col items-center border-2 border-lime-300">
+            <span class="text-3xl">🐍</span>
+            <span class="text-xs font-bold text-lime-900">Snake</span>
+          </button>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-center gap-3">
+          <button onclick="removeLastHiero()" class="btn-bounce bg-amber-400 text-amber-950 px-4 py-2 rounded-2xl font-bold text-sm shadow">
+            ⬅️ Erase One
+          </button>
+          <button onclick="clearHiero()" class="btn-bounce bg-rose-500 text-white px-4 py-2 rounded-2xl font-bold text-sm shadow">
+            🧹 Clear Paper
+          </button>
+        </div>
+      </div>
+
+      <!-- Famous Things Flashcards -->
+      <div class="bg-white rounded-3xl p-6 shadow-lg border-4 border-sky-200">
+        <h3 class="text-2xl font-bold text-sky-700 mb-1">3. Famous Things (Tap to Flip!) ✨</h3>
+        <p class="text-slate-600 mb-5 font-medium">Tap each card to reveal the secret fact!</p>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <!-- Pyramids -->
+          <div class="flashcard h-56" onclick="this.classList.toggle('flipped')">
+            <div class="flashcard-inner">
+              <div class="flashcard-front bg-gradient-to-br from-amber-100 to-yellow-200 border-4 border-amber-300 shadow">
+                <span class="text-6xl mb-3">▲</span>
+                <h4 class="text-2xl font-bold text-amber-900">Pyramids</h4>
+                <span class="mt-2 text-xs font-bold bg-white/80 text-amber-700 px-3 py-1 rounded-full">Tap to flip!</span>
+              </div>
+              <div class="flashcard-back bg-amber-500 text-white border-4 border-amber-600 shadow">
+                <h4 class="text-xl font-bold mb-2">Pyramids</h4>
+                <p class="text-base font-medium leading-snug">Huge <strong>triangle tombs</strong> built for Egyptian kings!</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Great Sphinx -->
+          <div class="flashcard h-56" onclick="this.classList.toggle('flipped')">
+            <div class="flashcard-inner">
+              <div class="flashcard-front bg-gradient-to-br from-orange-100 to-amber-200 border-4 border-orange-300 shadow">
+                <span class="text-6xl mb-3">🦁</span>
+                <h4 class="text-2xl font-bold text-orange-900">Great Sphinx</h4>
+                <span class="mt-2 text-xs font-bold bg-white/80 text-orange-700 px-3 py-1 rounded-full">Tap to flip!</span>
+              </div>
+              <div class="flashcard-back bg-orange-500 text-white border-4 border-orange-600 shadow">
+                <h4 class="text-xl font-bold mb-2">Great Sphinx</h4>
+                <p class="text-base font-medium leading-snug">A giant statue with a <strong>lion body</strong> and a <strong>human head</strong>!</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Pharaohs / King Tut -->
+          <div class="flashcard h-56" onclick="this.classList.toggle('flipped')">
+            <div class="flashcard-inner">
+              <div class="flashcard-front bg-gradient-to-br from-sky-100 to-blue-200 border-4 border-sky-300 shadow">
+                <span class="text-6xl mb-3">👑</span>
+                <h4 class="text-2xl font-bold text-sky-900">Pharaohs</h4>
+                <span class="mt-2 text-xs font-bold bg-white/80 text-sky-700 px-3 py-1 rounded-full">Tap to flip!</span>
+              </div>
+              <div class="flashcard-back bg-sky-600 text-white border-4 border-sky-700 shadow">
+                <h4 class="text-xl font-bold mb-2">King Tut</h4>
+                <p class="text-base font-medium leading-snug">Egyptian rulers were called <strong>Pharaohs</strong>, like <strong>King Tut</strong> (the boy king)!</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Papyrus -->
+          <div class="flashcard h-56" onclick="this.classList.toggle('flipped')">
+            <div class="flashcard-inner">
+              <div class="flashcard-front bg-gradient-to-br from-emerald-100 to-green-200 border-4 border-emerald-300 shadow">
+                <span class="text-6xl mb-3">📜</span>
+                <h4 class="text-2xl font-bold text-emerald-900">Papyrus</h4>
+                <span class="mt-2 text-xs font-bold bg-white/80 text-emerald-700 px-3 py-1 rounded-full">Tap to flip!</span>
+              </div>
+              <div class="flashcard-back bg-emerald-600 text-white border-4 border-emerald-700 shadow">
+                <h4 class="text-xl font-bold mb-2">Papyrus</h4>
+                <p class="text-base font-medium leading-snug">Early <strong>paper</strong> made from plants that grow by the Nile River!</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- 4. COMPARE BOTH (SIDE-BY-SIDE)             -->
+    <!-- ========================================== -->
+    <section id="tab-compare" class="tab-section space-y-6">
+      <div class="bg-gradient-to-r from-emerald-400 to-teal-500 text-white rounded-3xl p-6 shadow-lg flex flex-col sm:flex-row items-center justify-between gap-4 border-4 border-white">
+        <div>
+          <span class="bg-white/25 px-3 py-1 rounded-full text-sm font-bold">Super Study Chart</span>
+          <h2 class="text-3xl sm:text-4xl font-bold mt-2">⚖️ Compare Both!</h2>
+          <p class="text-lg font-medium text-emerald-50">Easy side-by-side cheat sheet for your test!</p>
+        </div>
+        <button onclick="showTab('quiz')" class="btn-bounce bg-white text-emerald-700 px-5 py-3 rounded-2xl font-bold text-base shadow">
+          Play the Quiz! 🏆
+        </button>
+      </div>
+
+      <!-- Visual Comparison Grid -->
+      <div class="bg-white rounded-3xl shadow-xl border-4 border-emerald-200 overflow-hidden">
+        <!-- Column Headers -->
+        <div class="grid grid-cols-3 bg-slate-100 border-b-4 border-emerald-200 text-center font-bold">
+          <div class="p-3 sm:p-5 text-slate-600 text-base sm:text-xl flex items-center justify-center">
+            Topic
+          </div>
+          <div class="p-3 sm:p-5 bg-orange-400 text-white text-base sm:text-2xl flex items-center justify-center gap-1">
+            🏛️ <span>Mesopotamia</span>
+          </div>
+          <div class="p-3 sm:p-5 bg-sky-500 text-white text-base sm:text-2xl flex items-center justify-center gap-1">
+            🐪 <span>Ancient Egypt</span>
+          </div>
+        </div>
+
+        <!-- Row: River -->
+        <div class="grid grid-cols-3 border-b-2 border-slate-100 text-center items-center">
+          <div class="p-4 sm:p-5 font-bold text-slate-700 text-base sm:text-xl bg-slate-50">
+            💧 River(s)
+          </div>
+          <div class="p-4 sm:p-5 bg-orange-50/60">
+            <span class="text-lg sm:text-xl font-bold text-orange-800 block">Tigris & Euphrates</span>
+            <span class="text-xs sm:text-sm text-orange-600 font-medium">(Two rivers!)</span>
+          </div>
+          <div class="p-4 sm:p-5 bg-sky-50/60">
+            <span class="text-lg sm:text-xl font-bold text-sky-800 block">Nile River</span>
+            <span class="text-xs sm:text-sm text-sky-600 font-medium">(One giant river!)</span>
+          </div>
+        </div>
+
+        <!-- Row: Writing -->
+        <div class="grid grid-cols-3 border-b-2 border-slate-100 text-center items-center">
+          <div class="p-4 sm:p-5 font-bold text-slate-700 text-base sm:text-xl bg-slate-50">
+            ✍️ Writing
+          </div>
+          <div class="p-4 sm:p-5 bg-orange-50/60">
+            <span class="text-lg sm:text-xl font-bold text-orange-800 block">Cuneiform</span>
+            <span class="text-xs sm:text-sm text-orange-600 font-medium">(Wedges on clay)</span>
+          </div>
+          <div class="p-4 sm:p-5 bg-sky-50/60">
+            <span class="text-lg sm:text-xl font-bold text-sky-800 block">Hieroglyphics</span>
+            <span class="text-xs sm:text-sm text-sky-600 font-medium">(Pictures on papyrus)</span>
+          </div>
+        </div>
+
+        <!-- Row: Landmarks -->
+        <div class="grid grid-cols-3 border-b-2 border-slate-100 text-center items-center">
+          <div class="p-4 sm:p-5 font-bold text-slate-700 text-base sm:text-xl bg-slate-50">
+            🏗️ Landmarks
+          </div>
+          <div class="p-4 sm:p-5 bg-orange-50/60">
+            <span class="text-lg sm:text-xl font-bold text-orange-800 block">🛕 Ziggurat</span>
+            <span class="text-xs sm:text-sm text-orange-600 font-medium">(Tall step temple)</span>
+          </div>
+          <div class="p-4 sm:p-5 bg-sky-50/60">
+            <span class="text-lg sm:text-xl font-bold text-sky-800 block">▲ Pyramids & 🦁 Sphinx</span>
+            <span class="text-xs sm:text-sm text-sky-600 font-medium">(Huge tombs & statue)</span>
+          </div>
+        </div>
+
+        <!-- Row: Rulers -->
+        <div class="grid grid-cols-3 text-center items-center">
+          <div class="p-4 sm:p-5 font-bold text-slate-700 text-base sm:text-xl bg-slate-50">
+            👑 Rulers
+          </div>
+          <div class="p-4 sm:p-5 bg-orange-50/60">
+            <span class="text-lg sm:text-xl font-bold text-orange-800 block">King Hammurabi</span>
+            <span class="text-xs sm:text-sm text-orange-600 font-medium">(Wrote laws!)</span>
+          </div>
+          <div class="p-4 sm:p-5 bg-sky-50/60">
+            <span class="text-lg sm:text-xl font-bold text-sky-800 block">Pharaohs (King Tut)</span>
+            <span class="text-xs sm:text-sm text-sky-600 font-medium">(The boy king!)</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Fun Memory Tip Box -->
+      <div class="bg-amber-100 border-4 border-amber-300 rounded-3xl p-5 flex items-center gap-4 shadow">
+        <span class="text-4xl">💡</span>
+        <p class="text-lg text-amber-900 font-medium">
+          <strong>Easy Trick:</strong> <strong>C</strong>uneiform goes on <strong>C</strong>lay! Both start with the letter <strong>C</strong>!
+        </p>
+      </div>
+    </section>
+
+    <!-- ========================================== -->
+    <!-- 5. FUN QUIZ GAME!                          -->
+    <!-- ========================================== -->
+    <section id="tab-quiz" class="tab-section space-y-6">
+      <!-- Quiz Header -->
+      <div class="bg-gradient-to-r from-purple-500 to-pink-500 text-white rounded-3xl p-6 shadow-lg flex flex-col sm:flex-row items-center justify-between gap-4 border-4 border-white">
+        <div>
+          <h2 class="text-3xl sm:text-4xl font-bold">🏆 Fun Quiz Game!</h2>
+          <p class="text-lg text-purple-100 font-medium">Answer 6 questions to earn your trophy!</p>
+        </div>
+        <div class="bg-white/25 px-5 py-2 rounded-2xl font-bold text-xl flex items-center gap-2">
+          ⭐ Score: <span id="quiz-score">0</span> / 6
+        </div>
+      </div>
+
+      <!-- Active Quiz Card -->
+      <div id="quiz-container" class="bg-white rounded-3xl p-6 sm:p-8 shadow-xl border-4 border-purple-200 max-w-3xl mx-auto">
+        <!-- Progress Bar -->
+        <div class="flex items-center justify-between text-sm font-bold text-purple-700 mb-2">
+          <span id="quiz-progress-text">Question 1 of 6</span>
+          <span id="quiz-stars"></span>
+        </div>
+        <div class="w-full h-4 bg-purple-100 rounded-full overflow-hidden mb-6">
+          <div id="quiz-progress-bar" class="h-full bg-gradient-to-r from-purple-500 to-pink-500 transition-all duration-500" style="width: 16%"></div>
+        </div>
+
+        <!-- Question Emoji & Text -->
+        <div class="text-center mb-6">
+          <div id="quiz-emoji" class="text-6xl mb-3 float-slow">💧</div>
+          <h3 id="quiz-question" class="text-2xl sm:text-3xl font-bold text-slate-800 leading-snug">
+            Loading question...
+          </h3>
+        </div>
+
+        <!-- Answer Buttons -->
+        <div id="quiz-options" class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-5">
+          <!-- Populated by JavaScript -->
+        </div>
+
+        <!-- Feedback Banner -->
+        <div id="quiz-feedback" class="hidden rounded-2xl p-4 text-center text-lg sm:text-xl font-bold mb-4"></div>
+
+        <!-- Next Button -->
+        <div class="text-center">
+          <button id="quiz-next-btn" onclick="nextQuestion()" class="hidden btn-bounce bg-purple-600 text-white px-8 py-3 rounded-2xl font-bold text-xl shadow-lg">
+            Next Question ➡️
+          </button>
+        </div>
+      </div>
+
+      <!-- Trophy Celebration Screen -->
+      <div id="quiz-trophy" class="hidden bg-gradient-to-br from-yellow-200 via-amber-100 to-orange-200 rounded-3xl p-8 sm:p-12 shadow-2xl border-4 border-yellow-400 text-center max-w-2xl mx-auto">
+        <div class="text-8xl mb-4 float-slow">🏆</div>
+        <h3 class="text-3xl sm:text-5xl font-bold text-amber-800 mb-3">
+          You're a History Hero!
+        </h3>
+        <p class="text-xl sm:text-2xl font-bold text-amber-700 mb-4">
+          You got <span id="final-score" class="text-purple-700">6</span> out of 6 right!
+        </p>
+        <p class="text-lg text-slate-700 font-medium mb-8">
+          Amazing job! You are totally ready to rock your Social Studies test! 🌟
+        </p>
+        <div class="flex flex-wrap justify-center gap-4">
+          <button onclick="startQuiz()" class="btn-bounce bg-purple-600 text-white px-6 py-3 rounded-2xl font-bold text-lg shadow-lg">
+            🔄 Play Again
+          </button>
+          <button onclick="showTab('home')" class="btn-bounce bg-white text-amber-800 px-6 py-3 rounded-2xl font-bold text-lg shadow-lg border-2 border-amber-300">
+            🏠 Back Home
+          </button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Simple Footer -->
+  <footer class="text-center text-sm text-slate-500 font-medium mt-10 px-4">
+    Made with ☀️ for awesome 1st-grade explorers!
+  </footer>
+
+  <script>
+    // ==============================================
+    // 1. TAB NAVIGATION LOGIC
+    // ==============================================
+    function showTab(tabName) {
+      // Hide all sections
+      document.querySelectorAll('.tab-section').forEach(sec => sec.classList.remove('active'));
+      const target = document.getElementById('tab-' + tabName);
+      if (target) target.classList.add('active');
+
+      // Update nav pill styles
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        btn.classList.remove('bg-amber-400', 'text-amber-950', 'shadow', 'scale-105');
+        const key = btn.getAttribute('data-nav');
+        if (key === tabName) {
+          btn.classList.add('bg-amber-400', 'text-amber-950', 'shadow', 'scale-105');
+        }
+      });
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // ==============================================
+    // 2. MESOPOTAMIA: CUNEIFORM CLAY TABLET
+    // ==============================================
+    let currentWedgeAngle = 0;
+    let stampCount = 0;
+    const clayPad = document.getElementById('clay-pad');
+    const clayHint = document.getElementById('clay-hint');
+    const stampCountEl = document.getElementById('stamp-count');
+
+    function setWedgeAngle(angle) {
+      currentWedgeAngle = angle;
+      document.querySelectorAll('.wedge-dir-btn').forEach(btn => {
+        const isSelected = Number(btn.getAttribute('data-angle')) === angle;
+        btn.classList.toggle('bg-amber-400', isSelected);
+        btn.classList.toggle('text-amber-950', isSelected);
+        btn.classList.toggle('bg-white', !isSelected);
+        btn.classList.toggle('text-amber-800', !isSelected);
+      });
+    }
+
+    clayPad.addEventListener('pointerdown', (e) => {
+      const rect = clayPad.getBoundingClientRect();
+      const x = e.clientX - rect.left - 11;
+      const y = e.clientY - rect.top - 6;
+
+      if (clayHint) clayHint.style.display = 'none';
+
+      const mark = document.createElement('div');
+      mark.className = 'wedge-mark';
+      mark.style.left = `${x}px`;
+      mark.style.top = `${y}px`;
+      mark.style.setProperty('--rot', `rotate(${currentWedgeAngle}deg)`);
+      mark.style.transform = `rotate(${currentWedgeAngle}deg)`;
+      clayPad.appendChild(mark);
+
+      stampCount++;
+      stampCountEl.textContent = stampCount;
+      playSoftTone(300 + (stampCount % 5) * 40, 0.08);
+    });
+
+    function clearClayPad() {
+      clayPad.querySelectorAll('.wedge-mark').forEach(m => m.remove());
+      stampCount = 0;
+      stampCountEl.textContent = '0';
+      if (clayHint) clayHint.style.display = 'block';
+    }
+
+    // ==============================================
+    // 3. ANCIENT EGYPT: HIEROGLYPHICS BUILDER
+    // ==============================================
+    const hieroMessage = [];
+    const hieroOutput = document.getElementById('hiero-output');
+
+    function renderHiero() {
+      if (hieroMessage.length === 0) {
+        hieroOutput.innerHTML = `<span class="text-base sm:text-lg font-bold text-amber-900/60">Tap symbols below to write on papyrus!</span>`;
+        return;
+      }
+      hieroOutput.innerHTML = hieroMessage.map(item => `
+        <div class="bg-white/70 rounded-2xl px-3 py-1.5 shadow-sm flex flex-col items-center border border-amber-400/50">
+          <span class="text-3xl sm:text-4xl">${item.emoji}</span>
+          <span class="text-xs font-bold text-amber-900">${item.label}</span>
+        </div>
+      `).join('');
+    }
+
+    function addHiero(emoji, label) {
+      if (hieroMessage.length >= 12) return;
+      hieroMessage.push({ emoji, label });
+      renderHiero();
+      playSoftTone(520, 0.08);
+    }
+
+    function removeLastHiero() {
+      hieroMessage.pop();
+      renderHiero();
+    }
+
+    function clearHiero() {
+      hieroMessage.length = 0;
+      renderHiero();
+    }
+
+    // ==============================================
+    // 4. FUN QUIZ GAME (6 QUESTIONS)
+    // ==============================================
+    const quizData = [
+      {
+        emoji: '💧',
+        question: 'Which river flows through Ancient Egypt?',
+        options: ['Nile River', 'Tigris River', 'Mississippi River', 'Amazon River'],
+        answer: 0,
+        funFact: 'Yay! The Nile River flows right through Northeast Africa!'
+      },
+      {
+        emoji: '✍️',
+        question: 'What did people in Mesopotamia press wedge marks into?',
+        options: ['Notebook paper', 'Wet clay tablets', 'Tree leaves', 'Snow'],
+        answer: 1,
+        funFact: 'Awesome! That clay writing is called Cuneiform!'
+      },
+      {
+        emoji: '🛕',
+        question: 'What is a tall step temple in Mesopotamia called?',
+        options: ['Pyramid', 'Castle', 'Ziggurat', 'Igloo'],
+        answer: 2,
+        funFact: 'Woohoo! Ziggurats were super tall step temples!'
+      },
+      {
+        emoji: '👑',
+        question: 'Who was the famous boy king of Ancient Egypt?',
+        options: ['King Hammurabi', 'King Tut', 'King Lion', 'King Arthur'],
+        answer: 1,
+        funFact: 'Yes! King Tut was a young Pharaoh of Egypt!'
+      },
+      {
+        emoji: '📜',
+        question: 'What was Ancient Egyptian picture writing called?',
+        options: ['Cuneiform', 'Hieroglyphics', 'Stick figures', 'ABC song'],
+        answer: 1,
+        funFact: 'Great job! Hieroglyphics were drawn on papyrus paper!'
+      },
+      {
+        emoji: '🦁',
+        question: 'Which famous statue has a lion body and a human head?',
+        options: ['The Great Sphinx', 'The Ziggurat', 'The Wheel', 'Babylon'],
+        answer: 0,
+        funFact: 'You got it! The Great Sphinx guards the Pyramids!'
+      }
+    ];
+
+    let currentQ = 0;
+    let score = 0;
+    let answered = false;
+
+    function startQuiz() {
+      currentQ = 0;
+      score = 0;
+      document.getElementById('quiz-score').textContent = '0';
+      document.getElementById('quiz-stars').textContent = '';
+      document.getElementById('quiz-container').classList.remove('hidden');
+      document.getElementById('quiz-trophy').classList.add('hidden');
+      loadQuestion();
+    }
+
+    function loadQuestion() {
+      answered = false;
+      const q = quizData[currentQ];
+      document.getElementById('quiz-progress-text').textContent = `Question ${currentQ + 1} of ${quizData.length}`;
+      document.getElementById('quiz-progress-bar').style.width = `${((currentQ + 1) / quizData.length) * 100}%`;
+      document.getElementById('quiz-emoji').textContent = q.emoji;
+      document.getElementById('quiz-question').textContent = q.question;
+
+      const feedback = document.getElementById('quiz-feedback');
+      feedback.classList.add('hidden');
+      document.getElementById('quiz-next-btn').classList.add('hidden');
+
+      const optionsDiv = document.getElementById('quiz-options');
+      optionsDiv.innerHTML = q.options.map((opt, idx) => `
+        <button onclick="checkAnswer(${idx}, this)" class="quiz-opt btn-bounce bg-purple-50 hover:bg-purple-100 border-4 border-purple-200 text-slate-800 rounded-2xl p-4 sm:p-5 text-xl font-bold shadow-sm transition-colors">
+          ${opt}
+        </button>
+      `).join('');
+    }
+
+    function checkAnswer(selectedIndex, btnEl) {
+      if (answered) return;
+      answered = true;
+
+      const q = quizData[currentQ];
+      const allBtns = document.querySelectorAll('.quiz-opt');
+      const feedback = document.getElementById('quiz-feedback');
+
+      if (selectedIndex === q.answer) {
+        score++;
+        document.getElementById('quiz-score').textContent = score;
+        document.getElementById('quiz-stars').textContent += '⭐';
+        btnEl.classList.remove('bg-purple-50', 'border-purple-200');
+        btnEl.classList.add('bg-emerald-400', 'border-emerald-600', 'text-white');
+
+        feedback.className = 'rounded-2xl p-4 text-center text-lg sm:text-xl font-bold mb-4 bg-emerald-100 text-emerald-800 border-2 border-emerald-300';
+        feedback.textContent = `🎉 ${q.funFact}`;
+        launchConfetti(22);
+        playHappyChime();
+      } else {
+        btnEl.classList.remove('bg-purple-50', 'border-purple-200');
+        btnEl.classList.add('bg-rose-400', 'border-rose-600', 'text-white');
+
+        // Highlight the correct answer
+        allBtns[q.answer].classList.remove('bg-purple-50', 'border-purple-200');
+        allBtns[q.answer].classList.add('bg-emerald-400', 'border-emerald-600', 'text-white');
+
+        feedback.className = 'rounded-2xl p-4 text-center text-lg sm:text-xl font-bold mb-4 bg-amber-100 text-amber-900 border-2 border-amber-300';
+        feedback.textContent = `Good try! The answer is: ${q.options[q.answer]}! 💪`;
+        playSoftTone(240, 0.18);
+      }
+
+      feedback.classList.remove('hidden');
+      const nextBtn = document.getElementById('quiz-next-btn');
+      nextBtn.textContent = currentQ < quizData.length - 1 ? 'Next Question ➡️' : 'See My Trophy! 🏆';
+      nextBtn.classList.remove('hidden');
+    }
+
+    function nextQuestion() {
+      if (currentQ < quizData.length - 1) {
+        currentQ++;
+        loadQuestion();
+      } else {
+        document.getElementById('quiz-container').classList.add('hidden');
+        document.getElementById('quiz-trophy').classList.remove('hidden');
+        document.getElementById('final-score').textContent = score;
+        launchConfetti(45);
+        playHappyChime();
+      }
+    }
+
+    // ==============================================
+    // 5. CONFETTI & GENTLE SOUND EFFECTS
+    // ==============================================
+    function launchConfetti(count = 25) {
+      const symbols = ['⭐', '🎉', '✨', '🌟', '🎊', '💛'];
+      for (let i = 0; i < count; i++) {
+        const piece = document.createElement('div');
+        piece.className = 'confetti-piece';
+        piece.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+        piece.style.left = Math.random() * 100 + 'vw';
+        piece.style.animationDuration = (2 + Math.random() * 2) + 's';
+        piece.style.animationDelay = (Math.random() * 0.4) + 's';
+        document.body.appendChild(piece);
+        setTimeout(() => piece.remove(), 4500);
+      }
+    }
+
+    let audioCtx = null;
+    function getAudioCtx() {
+      if (!audioCtx) {
+        const AudioContext = window.AudioContext || window.webkitAudioContext;
+        if (AudioContext) audioCtx = new AudioContext();
+      }
+      return audioCtx;
+    }
+
+    function playSoftTone(freq, duration = 0.12) {
+      try {
+        const ctx = getAudioCtx();
+        if (!ctx) return;
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(freq, ctx.currentTime);
+        gain.gain.setValueAtTime(0.08, ctx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + duration);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start();
+        osc.stop(ctx.currentTime + duration);
+      } catch (err) {
+        // Ignore audio restrictions silently
+      }
+    }
+
+    function playHappyChime() {
+      playSoftTone(523.25, 0.12);
+      setTimeout(() => playSoftTone(659.25, 0.12), 110);
+      setTimeout(() => playSoftTone(783.99, 0.22), 220);
+    }
+
+    // Initialize quiz on load
+    startQuiz();
+  </script>
+</body>
+</html>
